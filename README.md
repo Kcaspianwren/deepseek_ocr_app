@@ -509,3 +509,16 @@ This project uses the DeepSeek-OCR model. Refer to the model's license terms.
 <!-- Small note and direct link to license at the bottom -->
 <!-- MIT License: this repository is licensed under the MIT License. See the full text in the LICENSE file. -->
 Note: Licensed under the MIT License. View the full license: [LICENSE](./LICENSE)
+
+
+## Known Limitations
+
+We're transparent about what deepseek_ocr_app currently **does not** support:
+
+- ❌ No built-in multi-tenancy (coming Q2 2026)
+- ❌ Single-region deployment only (multi-region planned)
+- ❌ No official Windows support (WSL works)
+- ❌ GraphQL not yet implemented (REST is first-class)
+- ❌ iOS SDK is community-maintained
+
+None of these are architectural blockers — just prioritization.
