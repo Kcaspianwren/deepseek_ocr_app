@@ -551,3 +551,36 @@ You are responsible for your quota and access policies.
 Add usage examples alongside new API bindings.
 ## License
 [![License-MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
+
+## Metrics (Micrometer)
+
+deepseek_ocr_app auto-instruments with Micrometer + Prometheus registry.
+
+### Custom Metric
+```java
+@Component
+public class OrderMetrics {
+    private final Counter ordersCreated;
+    private final Timer orderProcessing;
+
+    public OrderMetrics(MeterRegistry registry) {
+        this.ordersCreated = Counter.builder("orders.created")
+            .description("Total orders created")
+            .tag("source", "api")
+            .register(registry);
+        this.orderProcessing = Timer.builder("orders.processing")
+            .description("Time to process one order")
+            .register(registry);
+    }
+
+    public void orderCreated() { ordersCreated.increment(); }
+    public Timer.Sample startProcessing() { return Timer.start(registry); }
+}
+```
+
+### Prometheus Endpoint
+`/actuator/prometheus` — scrape every 15s.
+
+### Grafana Dashboard
+Import `monitoring/deepseek_ocr_app.json` — ready-made with 30+ panels.
