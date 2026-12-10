@@ -542,3 +542,12 @@ None of these are architectural blockers — just prioritization.
 
 ### Tested
 Last DR drill: 2026-01-10 — 4 min 22 sec to recover.
+
+
+## Security Note
+Never commit API keys, tokens or credentials to version control.
+You are responsible for your quota and access policies.
+## Contributing
+Add usage examples alongside new API bindings.
+## License
+[![License-MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
